@@ -76,7 +76,7 @@ async def dashboard(request: Request):
     if APPS_SCRIPT_URL:
         try:
             async with httpx.AsyncClient() as client:
-                resp = await client.get(APPS_SCRIPT_URL, timeout=10.0)
+                resp = await client.get(APPS_SCRIPT_URL, timeout=10.0, follow_redirects=True)
                 json_data = resp.json()
                 stats = json_data.get("data", [])
                 total = json_data.get("total", 0)
@@ -233,7 +233,7 @@ async def send_daily_report():
 
     # 从 Apps Script 获取统计数据
     async with httpx.AsyncClient() as client:
-        resp = await client.get(APPS_SCRIPT_URL, timeout=10.0)
+        resp = await client.get(APPS_SCRIPT_URL, timeout=10.0, follow_redirects=True)
         json_data = resp.json()
 
     stats = json_data.get("data", [])
